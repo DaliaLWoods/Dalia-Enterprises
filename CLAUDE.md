@@ -5,8 +5,8 @@ This file is the brain for the content agent team working this account. Keep it 
 ## Who I am
 
 - **Instagram handle:** @DaliaLWoods
-- **Niche:** _TODO — fill in (e.g. "credit repair / financial coaching", "fitness", "faceless motivation"). Tell me and I'll update this._
-- **Voice / tone:** _TODO — fill in (e.g. direct and no-fluff, warm and encouraging, high-energy). Tell me and I'll update this._
+- **Niche:** Financial freedom — funding/credit repair coach.
+- **Voice / tone:** Confident, direct, no fluff, big sister vibes.
 
 ## Competitors (tracked for pattern + idea mining)
 
