@@ -1,0 +1,595 @@
+<title>Dalia Enterprises HQ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: sticky top bar with tabs; each tab is one working view. Vault brass accent on deep ink. */
+:root{
+  --bg:#f6f5f1; --surface:#ffffff; --sunk:#eeece5; --fg:#1b1d24; --muted:#636572; --line:#dcd9cf;
+  --accent:#9a6b14; --accent-soft:#f3e6c9; --ink:#1d2433; --on-ink:#f4efe2;
+  --good:#1f7a4d; --good-soft:#dcefe3; --warn:#a35a00; --warn-soft:#fbe8cf; --bad:#b3261e; --bad-soft:#f8dcd9;
+  --f-display:"Sora",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-num:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12141a; --surface:#1a1d25; --sunk:#22252f; --fg:#ebe9e3; --muted:#a2a3ad; --line:#30333e;
+  --accent:#e0b25a; --accent-soft:#3a2f1a; --ink:#0c0e13; --on-ink:#f4efe2;
+  --good:#5fc58f; --good-soft:#163526; --warn:#f0a94a; --warn-soft:#3b2a12; --bad:#f08a80; --bad-soft:#3d1d1b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12141a; --surface:#1a1d25; --sunk:#22252f; --fg:#ebe9e3; --muted:#a2a3ad; --line:#30333e;
+  --accent:#e0b25a; --accent-soft:#3a2f1a; --ink:#0c0e13; --on-ink:#f4efe2;
+  --good:#5fc58f; --good-soft:#163526; --warn:#f0a94a; --warn-soft:#3b2a12; --bad:#f08a80; --bad-soft:#3d1d1b; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ink);color:var(--on-ink)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-block:14px 0}
+.brand{font-family:var(--f-display);font-weight:700;font-size:18px;letter-spacing:.01em}
+.brand small{display:block;font-family:var(--f-body);font-weight:500;font-size:12px;opacity:.7;letter-spacing:.06em;text-transform:uppercase}
+.goalpill{margin-left:auto;font-family:var(--f-num);font-size:13px;background:rgba(255,255,255,.08);padding:6px 10px;border-radius:999px}
+nav{display:flex;gap:2px;overflow-x:auto;width:100%;scrollbar-width:none}
+nav button{all:unset;cursor:pointer;padding:10px 14px;font-weight:500;font-size:14px;color:var(--on-ink);opacity:.65;border-bottom:2px solid transparent;white-space:nowrap}
+nav button[aria-selected="true"]{opacity:1;border-color:var(--accent)}
+nav button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+main .wrap{padding-block:24px 64px;display:grid;gap:24px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+h1{font-size:26px} h2{font-size:19px} h3{font-size:15px}
+.lede{color:var(--muted);margin:4px 0 0;max-width:65ch}
+.eyebrow{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.grid{display:grid;gap:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.kpi .v{font-family:var(--f-num);font-size:24px;font-variant-numeric:tabular-nums;margin-top:4px}
+.kpi .s{font-size:12px;color:var(--muted)}
+.bar{height:10px;background:var(--sunk);border-radius:999px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:999px;width:0;transition:width .4s}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.mission:first-of-type{border-top:0}
+.mission input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);margin-top:2px;flex:none}
+.mission label{flex:1;min-width:0;cursor:pointer}
+.mission .why{display:block;font-size:13px;color:var(--muted)}
+.mission.done label{text-decoration:line-through;color:var(--muted)}
+.counter{display:flex;align-items:center;gap:6px;flex:none}
+.counter button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--sunk);color:var(--fg);font-size:16px;cursor:pointer}
+.counter span{min-width:52px;text-align:center;font-family:var(--f-num);font-size:13px}
+.block-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--sunk);color:var(--fg);white-space:nowrap}
+.chip.good{background:var(--good-soft);color:var(--good)} .chip.warn{background:var(--warn-soft);color:var(--warn)} .chip.bad{background:var(--bad-soft);color:var(--bad)} .chip.gold{background:var(--accent-soft);color:var(--accent)}
+.btn{font:inherit;font-weight:600;font-size:14px;padding:9px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#1b1d24}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#1b1d24}}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{font:inherit;font-size:13px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td select{font:inherit;font-size:13px;padding:4px 6px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.linkbtn{all:unset;cursor:pointer;font-weight:600;color:var(--fg);border-bottom:1px dashed var(--muted)}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+form.edit{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.field{display:grid;gap:4px;min-width:0}
+.field label{font-size:12px;font-weight:600;color:var(--muted)}
+.field input,.field select,.field textarea{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);width:100%}
+.field.wide{grid-column:1/-1}
+.actions{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.funnel{display:grid;gap:8px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-radius:8px;background:var(--sunk)}
+.frow b{font-family:var(--f-num);font-size:18px}
+.frow.hl{background:var(--accent-soft)}
+.journey{display:grid;gap:12px}
+.stage{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+@media (max-width:640px){.stage{grid-template-columns:1fr}}
+.stage .who{font-size:12px;color:var(--muted);margin-top:6px}
+.stage ul{margin:6px 0 0;padding-left:18px}
+.stage li{margin:2px 0}
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.script{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:8px}
+.script pre{white-space:pre-wrap;font-family:var(--f-body);font-size:14px;margin:0;background:var(--sunk);padding:12px;border-radius:8px}
+.note{font-size:13px;color:var(--muted)}
+.banner{padding:10px 14px;border-radius:8px;background:var(--warn-soft);color:var(--warn);font-size:14px}
+.rule{background:var(--ink);color:var(--on-ink);border-radius:10px;padding:16px 18px}
+.rule p{margin:4px 0 0;opacity:.85}
+@media (prefers-reduced-motion:reduce){.bar>i{transition:none}}
+</style>
+
+<header>
+  <div class="wrap">
+    <div class="brand">Dalia Enterprises HQ<small>Funding · Credit Repair · Wealth</small></div>
+    <div class="goalpill" id="goalPill">2027 goal: $50,000/mo in funding fees</div>
+    <nav role="tablist" aria-label="Sections">
+      <button role="tab" data-tab="today" aria-selected="true">Today</button>
+      <button role="tab" data-tab="pipeline" aria-selected="false">Clients</button>
+      <button role="tab" data-tab="math" aria-selected="false">Goal math</button>
+      <button role="tab" data-tab="journey" aria-selected="false">Client journey</button>
+      <button role="tab" data-tab="scripts" aria-selected="false">Scripts</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <div id="status" class="banner" hidden></div>
+
+  <!-- TODAY -->
+  <section data-view="today" class="grid">
+    <div>
+      <div class="eyebrow" id="todayDate"></div>
+      <h1>Money moves before organizing.</h1>
+      <p class="lede">Finish the Money Block before you touch your notes, Canva or GHL setup. You're done for the day when the counters are full, not when everything is perfect.</p>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="card">
+      <div class="block-h"><h2>This month's fees</h2><span class="num" id="feeLabel"></span></div>
+      <div class="bar"><i id="feeBar"></i></div>
+      <p class="note" id="feeNote" style="margin:8px 0 0"></p>
+    </div>
+    <div class="two">
+      <div class="card">
+        <div class="block-h"><h2>Daily missions</h2><span class="chip gold" id="missionScore">0 / 0</span></div>
+        <div id="missions"></div>
+      </div>
+      <div class="grid" style="align-content:start">
+        <div class="card">
+          <div class="block-h"><h2>Follow-ups due</h2><span class="chip" id="dueCount">0</span></div>
+          <div id="dueList"></div>
+        </div>
+        <div class="rule">
+          <h3>Rule of the day</h3>
+          <p id="rule"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIPELINE -->
+  <section data-view="pipeline" class="grid" hidden>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between">
+      <div>
+        <h1>Clients</h1>
+        <p class="lede">Every person who raised their hand, and where they are. Change a stage right in the table. Keep SSNs, report logins and ID photos in GHL, never here.</p>
+      </div>
+      <button class="btn primary" id="addBtn">Add client</button>
+    </div>
+    <div class="card" id="editCard" hidden>
+      <h2 id="editTitle" style="margin-bottom:12px">Add client</h2>
+      <form class="edit" id="editForm">
+        <div class="field"><label for="f-name">Name</label><input id="f-name" required></div>
+        <div class="field"><label for="f-contact">Phone or IG handle</label><input id="f-contact"></div>
+        <div class="field"><label for="f-source">Lead source</label>
+          <select id="f-source"><option>Instagram DM</option><option>Instagram comment</option><option>TikTok</option><option>Facebook</option><option>Referral</option><option>GHL funnel / form</option><option>Live / webinar</option><option>Other</option></select></div>
+        <div class="field"><label for="f-stage">Stage</label><select id="f-stage"></select></div>
+        <div class="field"><label for="f-score">Middle credit score</label><input id="f-score" type="number" min="300" max="850"></div>
+        <div class="field"><label for="f-type">Funding type</label>
+          <select id="f-type"><option value="">Not set</option><option>Personal funding</option><option>Business funding</option><option>Both</option></select></div>
+        <div class="field"><label for="f-target">Funding target ($)</label><input id="f-target" type="number" min="0" step="1000"></div>
+        <div class="field"><label for="f-funded">Amount funded ($)</label><input id="f-funded" type="number" min="0" step="100"></div>
+        <div class="field"><label for="f-fundedDate">Funded date</label><input id="f-fundedDate" type="date"></div>
+        <div class="field"><label for="f-next">Next step</label><input id="f-next" placeholder="e.g. Send roadmap video"></div>
+        <div class="field"><label for="f-nextDate">Next step date</label><input id="f-nextDate" type="date"></div>
+        <div class="field wide"><label for="f-notes">Notes</label><textarea id="f-notes" rows="3" placeholder="Goals, blockers, what they said on the call"></textarea></div>
+        <div class="actions">
+          <button class="btn primary" type="submit" id="saveBtn">Save client</button>
+          <button class="btn" type="button" id="cancelBtn">Cancel</button>
+          <button class="btn" type="button" id="deleteBtn" hidden>Delete</button>
+          <span class="note" id="deleteAsk" hidden>Delete for good? <button class="btn" type="button" id="deleteYes">Yes, delete</button></span>
+          <span class="note" id="saveMsg"></span>
+        </div>
+      </form>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Client</th><th>Stage</th><th>Score</th><th>Target</th><th>Funded / fee</th><th>Next step</th><th>Source</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </section>
+
+  <!-- GOAL MATH -->
+  <section data-view="math" class="grid" hidden>
+    <div>
+      <h1>What $50K a month takes</h1>
+      <p class="lede">Work backwards from the goal. Change any number to match what your mentors see and what your real calls show. Your saved numbers update everyone's view of this page.</p>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h2 style="margin-bottom:12px">Your assumptions</h2>
+        <form class="edit" id="mathForm">
+          <div class="field"><label for="m-target">Monthly fee goal ($)</label><input id="m-target" type="number" step="1000"></div>
+          <div class="field"><label for="m-fee">Your fee (% of funding)</label><input id="m-fee" type="number" step="0.5"></div>
+          <div class="field"><label for="m-avg">Average funding per client ($)</label><input id="m-avg" type="number" step="5000"></div>
+          <div class="field"><label for="m-ready">Consults ready for funding now (%)</label><input id="m-ready" type="number" step="1"></div>
+          <div class="field"><label for="m-close">Ready clients who sign (%)</label><input id="m-close" type="number" step="1"></div>
+          <div class="field"><label for="m-repair">Not-ready who join credit repair (%)</label><input id="m-repair" type="number" step="1"></div>
+          <div class="field"><label for="m-show">Booked consults that show (%)</label><input id="m-show" type="number" step="1"></div>
+          <div class="field"><label for="m-book">Conversations that book (%)</label><input id="m-book" type="number" step="1"></div>
+          <div class="field"><label for="m-days">Work days per month</label><input id="m-days" type="number" step="1"></div>
+          <div class="actions"><button class="btn primary" type="submit">Save numbers</button><span class="note" id="mathMsg"></span></div>
+        </form>
+      </div>
+      <div class="card">
+        <h2 style="margin-bottom:12px">Every month you need</h2>
+        <div class="funnel" id="funnel"></div>
+        <p class="note" id="mathNote" style="margin:12px 0 0"></p>
+      </div>
+    </div>
+    <div class="card">
+      <h2>The ramp to January 2027</h2>
+      <p class="lede">You start at zero, so build the habit before the numbers. Hit each month's activity target and the clients follow.</p>
+      <div class="cols3" style="margin-top:12px" id="ramp"></div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section data-view="journey" class="grid" hidden>
+    <div>
+      <h1>Client journey</h1>
+      <p class="lede">One path for everyone. Each stage says when a client enters, what happens, who does it, and what moves them forward. The full SOPs are in the playbook in your repo (business/PLAYBOOK.md).</p>
+    </div>
+    <div class="journey" id="journey"></div>
+  </section>
+
+  <!-- SCRIPTS -->
+  <section data-view="scripts" class="grid" hidden>
+    <div>
+      <h1>Scripts</h1>
+      <p class="lede">Say it in your own words, but don't skip a step. Swap [brackets] for the real details. Copy, paste, send.</p>
+    </div>
+    <div class="grid" id="scripts"></div>
+  </section>
+</div>
+</main>
+
+<script>
+(function(){
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => "$" + Math.round(Number(n)||0).toLocaleString("en-US");
+const todayStr = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const monthStr = () => todayStr().slice(0,7);
+
+const STAGES = [
+  {id:"lead", name:"New lead", tone:"", who:"Dalia",
+   enter:"They commented, DM'd, filled a form or were referred.",
+   steps:["Reply within 1 hour (5 minutes is better).","Ask the 3 qualifying questions from Scripts.","Send your booking link and get a time on the calendar."],
+   exit:"Consult is booked."},
+  {id:"booked", name:"Consult booked", tone:"", who:"Dalia + GHL automation",
+   enter:"A time is on the calendar.",
+   steps:["GHL sends confirmation, a 24-hour reminder and a 1-hour reminder.","Send a personal voice note or text the morning of.","Ask them to pull their reports (or start the credit monitoring link) before the call."],
+   exit:"They show up and you see their credit."},
+  {id:"review", name:"Credit review", tone:"gold", who:"Dalia",
+   enter:"You're on the call with their reports in front of you.",
+   steps:["Score, utilization, inquiries, negatives, age of accounts, income.","Decide: fund now, roadmap, tradelines or credit repair.","Close on the call: agreement and onboarding link before you hang up."],
+   exit:"They signed for funding, the roadmap, tradelines or credit repair."},
+  {id:"repair", name:"Credit repair", tone:"warn", who:"Credit repair partner + VA",
+   enter:"Negatives or low scores keep them from funding.",
+   steps:["Hand off in GHL the same day with the onboarding checklist done.","VA checks progress every 30 days and sends the update text.","You send a monthly 'you're getting closer' video and re-review at each round."],
+   exit:"Scores and profile hit your funding-ready rules."},
+  {id:"tradelines", name:"Tradeline boost", tone:"warn", who:"Dalia + tradeline vendor",
+   enter:"Profile is clean but thin or young.",
+   steps:["Recommend authorized-user tradelines only where they fit the plan.","Confirm posting dates and re-pull after they report.","Lower utilization at the same time if needed."],
+   exit:"New lines are reporting and the score moved."},
+  {id:"roadmap", name:"Funding roadmap", tone:"", who:"Dalia",
+   enter:"Close to ready; a few fixes needed.",
+   steps:["Give a written 30/60/90-day plan: utilization, inquiries, addresses, employment.","For business funding: LLC, EIN, business bank account, domain email, 411 listing, NAICS check.","Check in every 2 weeks."],
+   exit:"Every roadmap item is checked off."},
+  {id:"vault", name:"Funding vault", tone:"gold", who:"Dalia",
+   enter:"Funding-ready and signed. This is the money queue.",
+   steps:["Plan the application order and the bank sequence.","Apply in the planned window; log every approval.","Celebrate every approval in their chat; ask for a screenshot to share (with permission)."],
+   exit:"Approvals are in and your fee is invoiced."},
+  {id:"funded", name:"Funded", tone:"good", who:"Dalia",
+   enter:"Approvals are in.",
+   steps:["Invoice your fee the same day per your agreement.","Send the 'how to manage your new credit' guide: payments, utilization, no cash advances.","Ask for a video testimonial and 2 referrals."],
+   exit:"Fee is paid; testimonial and referrals asked."},
+  {id:"wealth", name:"Wealth & referrals", tone:"good", who:"Dalia (community / course)",
+   enter:"Funded clients stay in your world.",
+   steps:["Invite them into your community or wealth class: using capital, building business credit, investing basics.","Second-round funding review in 6 to 12 months.","Referral bonus for every funded friend."],
+   exit:"They stay in the ecosystem and send referrals."},
+  {id:"nurture", name:"Nurture", tone:"", who:"GHL automation",
+   enter:"Not ready, no-show or said 'not now'.",
+   steps:["Long-term email and text nurture in GHL.","Weekly value content and a monthly 'ready yet?' check-in.","Move back to New lead the moment they reply."],
+   exit:"They reply and book."}
+];
+const STAGE = Object.fromEntries(STAGES.map(s=>[s.id,s]));
+
+const MISSIONS = [
+  {block:"Money block (first 2 hours)", items:[
+    {id:"post", label:"Post 1 Reel and 3 Stories with one call to action", why:"End every post with 'Comment FUND' or 'DM me READY'.", target:1},
+    {id:"convos", label:"Start new conversations", why:"New followers, commenters, story viewers, past leads. Use the openers in Scripts.", target:20},
+    {id:"followups", label:"Follow up with warm leads", why:"Anyone who replied before but didn't book. Fortune is in the follow-up.", target:10},
+    {id:"booked", label:"Book consults", why:"The only number that predicts money.", target:2},
+    {id:"calls", label:"Run every booked consult and close on the call", why:"Agreement and onboarding link before you hang up.", target:1}
+  ]},
+  {block:"Client care (30 minutes)", items:[
+    {id:"stages", label:"Update every client's stage and next step", why:"In GHL and on the Clients tab.", target:1},
+    {id:"updates", label:"Send updates to clients due today", why:"No client goes 14 days without hearing from you.", target:1},
+    {id:"vault", label:"Check the vault: who is ready to apply?", why:"Re-review credit repair clients at each round.", target:1}
+  ]},
+  {block:"Growth (20 minutes)", items:[
+    {id:"study", label:"Study one competitor post and save the hook", why:"Use the content agent's top ideas for tomorrow's post.", target:1},
+    {id:"learn", label:"Review one call or one mentor lesson", why:"One thing to say better tomorrow.", target:1}
+  ]}
+];
+const ALL_MISSIONS = MISSIONS.flatMap(b=>b.items);
+
+const RULES = [
+  "Done is better than perfect. Post the video even if your hair isn't right.",
+  "You're not selling. You're inviting people to a better credit life. Invite 20 people today.",
+  "Prepared enough means you can answer 'what do I do next?' You can.",
+  "Every 'no' gets you closer to a 'yes'. Count your no's.",
+  "Speed wins. The first coach to answer the DM gets the client.",
+  "Not qualified yet doesn't mean no. It's a credit repair client today and a funding client in 90 days.",
+  "Your mentors were at zero too. They got here by doing more reps, not more planning."
+];
+
+const DEFAULT_MATH = {target:50000, fee:10, avg:75000, ready:30, close:50, repair:40, show:70, book:25, days:24};
+
+const SCRIPTS = [
+  {t:"Comment reply (public)", when:"Someone comments FUND or a question.", s:"Just sent you a DM! Check your requests 💛"},
+  {t:"DM opener: they commented", when:"Within 5 minutes of the comment.", s:"Hey [name]! Saw your comment on my funding video. Quick question so I point you the right way: are you looking for personal funding, business funding, or both?"},
+  {t:"DM opener: new follower", when:"New followers, daily.", s:"Hey [name], thanks for the follow! I help people get their credit funding-ready and get approved. What made you follow? Are you working on your credit right now, or looking for funding?"},
+  {t:"3 qualifying questions", when:"After they answer the opener.", s:"Love that. 3 quick questions so I know if I can help:\n1. Do you know roughly where your scores are right now?\n2. Any late payments, collections or charge-offs on your report?\n3. What would you do with the funding if you had it in the next 60 days?"},
+  {t:"Book the consult", when:"They answered the questions.", s:"Okay, you're exactly who I help. The next step is a free 20-minute credit and funding review. I'll look at your reports with you and tell you straight: fund now, or what we fix first. Grab a time here: [booking link]. What day works better, today or tomorrow?"},
+  {t:"Consult: the close", when:"End of the review call.", s:"Here's where you are: [summary]. Here's the plan: [fund now / roadmap / credit repair]. The way I work: [fee terms]. I can get you started today. Do you want to move forward?\n\n(Then stop talking. Let them answer.)"},
+  {t:"Not ready: pivot to credit repair", when:"They don't qualify yet.", s:"I'm going to be real with you, because I'd rather tell you now than have you collect denials. Applying today would hurt you. The [late payments / collections / utilization] are what's holding you back. My credit repair team handles that part for you, and I'll stay on your file. When your profile is ready, you go straight into my funding vault. Want me to get you started?"},
+  {t:"Objection: 'I need to think about it'", when:"On the call.", s:"Totally fair. Usually when someone says that it's either the money, the timing, or whether it'll work for them. Which one is it for you?"},
+  {t:"Follow-up: no reply (day 2, 5, 10)", when:"Lead went quiet.", s:"Day 2: Hey [name], just checking you saw my last message 😊\nDay 5: I had 2 review spots open this week and thought of you. Still want me to take a look at your credit?\nDay 10: I'll stop bugging you! If funding is still a goal this year, reply READY and I'll send you my booking link."},
+  {t:"No-show", when:"15 minutes after a missed call.", s:"Hey [name], I was on for our review and missed you! Life happens. Here's my link to grab a new time: [link]. Want to pick one now so we don't lose your spot?"},
+  {t:"Monthly client update", when:"Every 30 days for repair and roadmap clients.", s:"Hey [name]! Your monthly update: [what got removed or improved]. Score went from [x] to [y]. Next up: [next round]. You're getting closer to the vault 🔐 Any questions, I'm here."},
+  {t:"Funded: celebrate + referral ask", when:"Approval day.", s:"CONGRATULATIONS [name]!! 🎉 You just got approved for [amount]. I'm so proud of you. Two things: 1) Can you send me a quick 30-second video about your experience? 2) Who are 2 people in your life who need this? Every friend who gets funded gets you [referral bonus]."}
+];
+
+let db = null, clients = [], math = {...DEFAULT_MATH}, mission = {counts:{}}, filter = "all", editingId = null, canWrite = true;
+
+function showStatus(msg){ const el=$("#status"); el.textContent=msg||""; el.hidden=!msg; }
+
+/* ---------- Tabs ---------- */
+function setTab(name){
+  if(!document.querySelector(`[data-view="${name}"]`)) name="today";
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected", b.dataset.tab===name));
+  document.querySelectorAll("[data-view]").forEach(v=>v.hidden = v.dataset.view!==name);
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{ setTab(b.dataset.tab); try{history.replaceState(null,"","#"+b.dataset.tab)}catch(e){location.hash=b.dataset.tab} }));
+window.addEventListener("hashchange",()=>setTab(location.hash.slice(1)));
+setTab(location.hash.slice(1) || "today");
+
+/* ---------- Today ---------- */
+function fundedThisMonth(){ const m=monthStr(); return clients.filter(c=>c.funded>0 && (c.fundedDate||"").startsWith(m)); }
+function renderToday(){
+  const d=new Date();
+  $("#todayDate").textContent = d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+  $("#rule").textContent = RULES[(d.getDate()) % RULES.length];
+  const m=monthStr();
+  const newLeads = clients.filter(c=>(c.createdAt||"").startsWith(m)).length;
+  const inRepair = clients.filter(c=>c.stage==="repair"||c.stage==="tradelines").length;
+  const roadmap = clients.filter(c=>c.stage==="roadmap").length;
+  const vault = clients.filter(c=>c.stage==="vault").length;
+  const funded = fundedThisMonth();
+  const fundedAmt = funded.reduce((a,c)=>a+(+c.funded||0),0);
+  const fees = fundedAmt*(math.fee/100);
+  const kpis = [
+    ["New leads this month", newLeads, "Goal: about 1 per day booked"],
+    ["In credit repair", inRepair, "Repair + tradelines"],
+    ["On funding roadmap", roadmap, "Fixing the last few items"],
+    ["In the funding vault", vault, "Ready and queued to apply"],
+    ["Funded this month", funded.length, money(fundedAmt)+" in approvals"],
+    ["Total clients", clients.filter(c=>c.stage!=="nurture").length, clients.filter(c=>c.stage==="nurture").length+" in nurture"]
+  ];
+  $("#kpis").innerHTML = kpis.map(k=>`<div class="kpi"><div class="eyebrow">${esc(k[0])}</div><div class="v">${esc(k[1])}</div><div class="s">${esc(k[2])}</div></div>`).join("");
+  const pct = Math.min(100, fees/math.target*100);
+  $("#feeBar").style.width = pct+"%";
+  $("#feeLabel").textContent = money(fees)+" of "+money(math.target);
+  const dayOfMonth=d.getDate(), daysIn=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+  const perDeal = math.avg*math.fee/100;
+  const dealsLeft = Math.max(0, Math.ceil((math.target-fees)/perDeal));
+  $("#feeNote").textContent = fees>=math.target ? "Goal hit this month. Raise it." :
+    `${dealsLeft} more funded client${dealsLeft===1?"":"s"} at ${money(math.avg)} average gets you there. ${daysIn-dayOfMonth} days left this month.`;
+  renderMissions(); renderDue();
+}
+function renderMissions(){
+  const counts = mission.counts||{};
+  let done=0;
+  $("#missions").innerHTML = MISSIONS.map(b=>`<div style="margin-top:10px"><div class="eyebrow" style="margin-bottom:2px">${esc(b.block)}</div>`+
+    b.items.map(it=>{
+      const n = counts[it.id]||0, ok = n>=it.target; if(ok) done++;
+      const ctrl = it.target>1
+        ? `<div class="counter"><button type="button" data-dec="${it.id}" aria-label="Minus one">−</button><span>${n} / ${it.target}</span><button type="button" data-inc="${it.id}" aria-label="Plus one">+</button></div>`
+        : "";
+      return `<div class="mission ${ok?"done":""}"><input type="checkbox" id="mi-${it.id}" data-check="${it.id}" ${ok?"checked":""}><label for="mi-${it.id}">${esc(it.label)}<span class="why">${esc(it.why)}</span></label>${ctrl}</div>`;
+    }).join("")+`</div>`).join("");
+  $("#missionScore").textContent = `${done} / ${ALL_MISSIONS.length} done`;
+}
+let missionTimer=null;
+function bumpMission(id, delta, absolute){
+  const it = ALL_MISSIONS.find(x=>x.id===id); if(!it) return;
+  const counts = {...(mission.counts||{})};
+  counts[id] = absolute!==undefined ? absolute : Math.max(0,(counts[id]||0)+delta);
+  mission = {...mission, counts};
+  renderMissions();
+  clearTimeout(missionTimer);
+  missionTimer = setTimeout(()=>{ missionTimer=null; saveMission(); }, 700);
+}
+let missionSaving=false, missionDirty=false;
+async function saveMission(){
+  if(!db || !canWrite) return;
+  if(missionSaving){ missionDirty=true; return; }
+  missionSaving=true;
+  try{ await db.doc("missions/"+todayStr()).set({counts:mission.counts||{}, date:todayStr()}); }
+  catch(e){ handleWriteError(e); }
+  missionSaving=false;
+  if(missionDirty){ missionDirty=false; saveMission(); }
+}
+$("#missions").addEventListener("click",e=>{
+  const inc=e.target.closest("[data-inc]"), dec=e.target.closest("[data-dec]");
+  if(inc) bumpMission(inc.dataset.inc,1); if(dec) bumpMission(dec.dataset.dec,-1);
+});
+$("#missions").addEventListener("change",e=>{
+  const id=e.target.dataset.check; if(!id) return;
+  const it=ALL_MISSIONS.find(x=>x.id===id);
+  bumpMission(id,0, e.target.checked ? Math.max(it.target,(mission.counts||{})[id]||0) : 0);
+});
+function renderDue(){
+  const t=todayStr();
+  const due = clients.filter(c=>c.nextDate && c.nextDate<=t && c.stage!=="nurture").sort((a,b)=>a.nextDate.localeCompare(b.nextDate));
+  $("#dueCount").textContent = due.length;
+  $("#dueList").innerHTML = due.length ? due.slice(0,8).map(c=>{
+    const late = c.nextDate<t;
+    return `<div class="mission"><div style="flex:1;min-width:0"><button class="linkbtn" data-open="${esc(c.id)}">${esc(c.name)}</button> <span class="chip ${late?"bad":"warn"}">${late?"Overdue":"Today"}</span><span class="why">${esc(c.next||"No next step written")} · ${esc(STAGE[c.stage]?.name||"")}</span></div></div>`;
+  }).join("") : `<p class="note" style="margin:0">${clients.length? "No follow-ups due. Start new conversations instead." : "No clients yet. Your first one comes from today's 20 conversations."}</p>`;
+}
+$("#dueList").addEventListener("click",e=>{ const b=e.target.closest("[data-open]"); if(b){ setTab("pipeline"); openEdit(b.dataset.open); }});
+
+/* ---------- Pipeline ---------- */
+function renderFilters(){
+  const counts = {}; clients.forEach(c=>counts[c.stage]=(counts[c.stage]||0)+1);
+  const btns = [["all","All",clients.length], ...STAGES.map(s=>[s.id,s.name,counts[s.id]||0])];
+  $("#filters").innerHTML = btns.map(([id,n,c])=>`<button type="button" data-f="${id}" aria-pressed="${filter===id}">${esc(n)} <span class="num">${c}</span></button>`).join("");
+}
+$("#filters").addEventListener("click",e=>{ const b=e.target.closest("[data-f]"); if(b){ filter=b.dataset.f; renderPipeline(); }});
+const stageOptions = sel => STAGES.map(s=>`<option value="${s.id}" ${s.id===sel?"selected":""}>${esc(s.name)}</option>`).join("");
+function renderPipeline(){
+  renderFilters();
+  const list = clients.filter(c=>filter==="all"||c.stage===filter)
+    .sort((a,b)=>STAGES.findIndex(s=>s.id===a.stage)-STAGES.findIndex(s=>s.id===b.stage) || (a.nextDate||"9").localeCompare(b.nextDate||"9"));
+  const t=todayStr();
+  $("#rows").innerHTML = list.length ? list.map(c=>{
+    const fee = (+c.funded||0)*math.fee/100;
+    const late = c.nextDate && c.nextDate<t;
+    return `<tr>
+      <td><button class="linkbtn" data-open="${esc(c.id)}">${esc(c.name)}</button><div class="note">${esc(c.contact||"")}</div></td>
+      <td><select data-stage="${esc(c.id)}" aria-label="Stage for ${esc(c.name)}" ${canWrite?"":"disabled"}>${stageOptions(c.stage)}</select></td>
+      <td class="num">${c.score?esc(c.score):"—"}</td>
+      <td class="num">${c.target?money(c.target):"—"}<div class="note">${esc(c.type||"")}</div></td>
+      <td class="num">${c.funded?money(c.funded)+'<div class="note">fee '+money(fee)+'</div>':"—"}</td>
+      <td>${esc(c.next||"—")}${c.nextDate?` <span class="chip ${late?"bad":c.nextDate===t?"warn":""}">${esc(c.nextDate)}</span>`:""}</td>
+      <td class="note">${esc(c.source||"")}</td></tr>`;
+  }).join("") : `<tr><td colspan="7" class="empty">${clients.length?"No clients in this stage.":"No clients yet. Add your first lead the moment someone replies to a DM."}</td></tr>`;
+}
+$("#rows").addEventListener("click",e=>{ const b=e.target.closest("[data-open]"); if(b) openEdit(b.dataset.open); });
+$("#rows").addEventListener("change",async e=>{
+  const id=e.target.dataset.stage; if(!id||!db) return;
+  const patch={stage:e.target.value, updatedAt:new Date().toISOString()};
+  if(e.target.value==="funded"){ const c=clients.find(x=>x.id===id); if(c && !c.fundedDate) patch.fundedDate=todayStr(); }
+  try{ await db.doc("clients/"+id).update(patch); }catch(err){ handleWriteError(err); }
+});
+const F = k => $("#f-"+k);
+function openEdit(id){
+  const c = clients.find(x=>x.id===id) || null;
+  editingId = c ? c.id : null;
+  $("#editTitle").textContent = c ? "Edit "+c.name : "Add client";
+  F("stage").innerHTML = stageOptions(c?.stage||"lead");
+  ["name","contact","score","target","funded","fundedDate","next","nextDate","notes"].forEach(k=>F(k).value = c?.[k] ?? "");
+  F("source").value = c?.source || "Instagram DM";
+  F("type").value = c?.type || "";
+  $("#deleteBtn").hidden = !c; $("#deleteAsk").hidden = true; $("#saveMsg").textContent="";
+  $("#editCard").hidden = false; F("name").focus();
+  $("#editCard").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("#addBtn").addEventListener("click",()=>openEdit(null));
+$("#cancelBtn").addEventListener("click",()=>{ $("#editCard").hidden=true; });
+$("#deleteBtn").addEventListener("click",()=>{ $("#deleteAsk").hidden=false; });
+$("#deleteYes").addEventListener("click",async()=>{
+  if(!db||!editingId) return;
+  try{ await db.doc("clients/"+editingId).delete(); $("#editCard").hidden=true; }catch(e){ handleWriteError(e); }
+});
+$("#editForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!db){ $("#saveMsg").textContent="Saving isn't available in this view."; return; }
+  const num = k => F(k).value==="" ? null : Number(F(k).value);
+  const now = new Date().toISOString();
+  const existing = clients.find(x=>x.id===editingId);
+  const body = {
+    name:F("name").value.trim(), contact:F("contact").value.trim(), source:F("source").value, stage:F("stage").value,
+    score:num("score"), type:F("type").value, target:num("target"), funded:num("funded"),
+    fundedDate:F("fundedDate").value || (F("stage").value==="funded" && num("funded") ? todayStr() : ""),
+    next:F("next").value.trim(), nextDate:F("nextDate").value, notes:F("notes").value.trim(),
+    createdAt: existing?.createdAt || now, updatedAt: now
+  };
+  if(!body.name) return;
+  $("#saveBtn").disabled=true;
+  try{
+    if(existing) await db.doc("clients/"+existing.id).set(body);
+    else await db.collection("clients").add(body);
+    $("#editCard").hidden=true;
+  }catch(err){ handleWriteError(err); $("#saveMsg").textContent="Couldn't save. Try again in a moment."; }
+  $("#saveBtn").disabled=false;
+});
+
+/* ---------- Goal math ---------- */
+const MK = ["target","fee","avg","ready","close","repair","show","book","days"];
+function fillMath(){ MK.forEach(k=>{ if(document.activeElement!==$("#m-"+k)) $("#m-"+k).value = math[k]; }); }
+function renderMath(){
+  const g=math, perDeal=g.avg*g.fee/100;
+  const deals = g.target/perDeal;
+  const fundableConsults = deals/(g.close/100);
+  const consults = fundableConsults/(g.ready/100);
+  const booked = consults/(g.show/100);
+  const convos = booked/(g.book/100);
+  const repairSign = (consults-fundableConsults)*(g.repair/100);
+  const r = n => Math.ceil(n);
+  const rows = [
+    ["Funded clients", r(deals), `${money(perDeal)} fee each`, true],
+    ["Consults that show up", r(consults), `${g.ready}% are ready to fund now`],
+    ["Consults booked", r(booked), `about ${(booked/g.days).toFixed(1)} per work day`, true],
+    ["Conversations started", r(convos), `about ${r(convos/g.days)} per work day`],
+    ["New credit repair clients (bonus)", r(repairSign), "Your funding pipeline for next quarter"]
+  ];
+  $("#funnel").innerHTML = rows.map(x=>`<div class="frow ${x[3]?"hl":""}"><div><div style="font-weight:600">${esc(x[0])}</div><div class="note">${esc(x[2])}</div></div><b>${esc(x[1])}</b></div>`).join("");
+  $("#goalPill").textContent = `Goal: ${money(g.target)}/mo = ${r(deals)} funded clients`;
+  $("#mathNote").textContent = `${money(g.target)} ÷ ${g.fee}% = ${money(g.target/(g.fee/100))} in approvals every month. Your "1 client a day" goal means about 1 booked consult per day, plus the credit repair clients who become next quarter's funding.`;
+  const ramp = [
+    ["Dec 2026","Build the habit","10 conversations a day, 1 consult a day, first 5 clients signed (any service)."],
+    ["Jan–Feb 2027","First fees","20 conversations a day, 2 consults a day. 3 to 5 funded clients a month."],
+    ["Mar–Apr 2027","Repair pipeline pays","First credit repair clients graduate to the vault. 6 to 8 funded a month."],
+    ["May 2027 on","$50K months",`${r(convos/g.days)} conversations and ${(booked/g.days).toFixed(1)} consults a day. Hire a DM setter so you only take calls.`]
+  ];
+  $("#ramp").innerHTML = ramp.map(x=>`<div class="card" style="padding:14px"><div class="eyebrow">${esc(x[0])}</div><h3 style="margin:4px 0">${esc(x[1])}</h3><div class="note">${esc(x[2])}</div></div>`).join("");
+}
+$("#mathForm").addEventListener("input",()=>{ const m={...math}; MK.forEach(k=>{ const v=Number($("#m-"+k).value); if(v>0) m[k]=v; }); math=m; renderMath(); renderToday(); });
+$("#mathForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!db){ $("#mathMsg").textContent="Saving isn't available in this view."; return; }
+  try{ await db.doc("settings/goal").set({...math}); $("#mathMsg").textContent="Saved."; }catch(err){ handleWriteError(err); }
+});
+
+/* ---------- Journey & scripts (static) ---------- */
+$("#journey").innerHTML = STAGES.map((s,i)=>`<div class="stage">
+  <div><span class="chip ${s.tone}">Stage ${i+1}</span><h2 style="margin-top:6px">${esc(s.name)}</h2><div class="who">Owner: ${esc(s.who)}</div></div>
+  <div><div><b>Enters when:</b> ${esc(s.enter)}</div><ul>${s.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div style="margin-top:6px"><b>Moves on when:</b> ${esc(s.exit)}</div></div>
+</div>`).join("");
+$("#scripts").innerHTML = SCRIPTS.map((s,i)=>`<div class="script"><div class="block-h"><div><h3>${esc(s.t)}</h3><div class="note">${esc(s.when)}</div></div><button class="btn" type="button" data-copy="${i}">Copy</button></div><pre id="sc-${i}">${esc(s.s)}</pre></div>`).join("");
+$("#scripts").addEventListener("click",async e=>{
+  const b=e.target.closest("[data-copy]"); if(!b) return;
+  const text=SCRIPTS[+b.dataset.copy].s;
+  try{ await navigator.clipboard.writeText(text); b.textContent="Copied"; setTimeout(()=>b.textContent="Copy",1500); }
+  catch(err){ const r=document.createRange(); r.selectNodeContents($("#sc-"+b.dataset.copy)); const s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent="Selected, press copy"; }
+});
+
+/* ---------- Data ---------- */
+function handleWriteError(e){
+  if(e && e.code==="invalid_argument"){ canWrite=false; showStatus("You can view this page but not change it."); renderPipeline(); }
+  else if(e && e.code==="quota_exceeded") showStatus("Storage is full. Delete old nurture clients to add more.");
+  else showStatus("Couldn't save just now. Check your connection and try again.");
+}
+function renderAll(){ fillMath(); renderMath(); renderToday(); renderPipeline(); }
+renderAll();
+
+(async()=>{
+  db = await (window.claude?.use ? window.claude.use("db") : Promise.resolve(null)).catch(()=>null);
+  if(!db){ showStatus("Open this page on claude.ai while signed in to save clients and missions. You can still read the journey and scripts."); return; }
+  const timer = setTimeout(()=>showStatus("Still loading your clients. If this stays, your data may be out of date."),10000);
+  const clear = snap => { if(!snap.metadata.fromCache){ clearTimeout(timer); showStatus(""); } };
+  db.collection("clients").onSnapshot(snap=>{ clients = snap.docs.map(d=>({id:d.id,...d.data()})); clear(snap); renderToday(); renderPipeline(); },
+    e=>{ clearTimeout(timer); if(e.code!=="revoked") showStatus("Couldn't load clients. Reload the page to try again."); });
+  db.doc("settings/goal").onSnapshot(snap=>{ if(snap.exists){ math={...DEFAULT_MATH,...snap.data()}; } fillMath(); renderMath(); renderToday(); renderPipeline(); }, ()=>{});
+  db.doc("missions/"+todayStr()).onSnapshot(snap=>{ if(!missionSaving && !missionTimer){ mission = snap.exists ? snap.data() : {counts:{}}; renderMissions(); } }, ()=>{});
+})();
+})();
+</script>

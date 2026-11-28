@@ -29,6 +29,7 @@ This file is the brain for the content agent team working this account. Keep it 
 
 - `scripts/` — Node scripts that pull data (Apify), process it, and send the Telegram digest.
 - `dashboard/` — the self-contained dashboard (`index.html` + JS) that reads `dashboard/data.json`.
+- `business/` — the business operating system: `PLAYBOOK.md` (SOPs, client journey, goal math, compliance) and `command-center.html` (source of the Dalia Enterprises HQ artifact: daily missions, client pipeline, KPIs).
 - `.env` — tokens (Apify API token, Telegram bot token, Telegram chat id). Gitignored. Never printed or committed.
 
 ## Data rules
