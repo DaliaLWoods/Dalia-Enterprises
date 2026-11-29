@@ -178,6 +178,114 @@ Weekly report to Dalia: active repair clients, updates sent, items removed, clie
 
 ---
 
+## 3B. The client ladder: nobody leaves (added Nov 29, 2026)
+
+From your mentor's credit repair session. Every client always has a next step, and the next step is decided by rules, not by you in the moment. The GHL build for all of this is in `business/GHL-BUILD.md`.
+
+### The ladder (top to bottom)
+
+| Rung | Offer | Price | Who it's for |
+|---|---|---|---|
+| 1 | Funding (done for you) | 10% fee (8% for program graduates) | Fundability scorecard is all green |
+| 2 | Credit readiness program | Funding Vault $67/mo (credit repair included) | Denied for funding, or a red on the scorecard |
+| 3 | Done-for-you credit repair | $497 / $997 expedited | Wants it handled, won't do the work |
+| 4 | Self-guided course (don't call it DIY) | $299 | Wants to do it themselves, or wants to learn to do it for others |
+| 5 | Single round | $75 (confirm vs. your $99 sale) | Said no to everything above |
+| 6 | Tradelines / credit builder | ~$100–$150 commission per tradeline; Self link | Clean but thin file |
+| 7 | Free ebooks + Funding Readiness Report | Free | Everyone who doesn't buy |
+| Always | MyFreeScoreNow monitoring | $20.80/mo to you per member | Required for every client. Goal: 100 members |
+
+**The rule:** when someone says no to a rung, offer the next rung down. When someone finishes a rung, offer the next rung up. Nobody leaves without at least an ebook and a monitoring link.
+
+### The three leaks and their fixes
+
+| Leak | Fix | Where it lives |
+|---|---|---|
+| Funding denied | Credit readiness program (Vault + roadmap) | SOP 3, SOP 4, the "not ready" scripts |
+| Clients disappear after credit repair | Funding roadmap and the graduation handoff | SOP 11 (vault-ready branch), SOP 17 |
+| Always chasing new customers | Follow-up sequences + reactivating old clients up the ladder | SOP 2, SOP 17 |
+
+### SOP 11: The 30-day check-in (VA)
+
+Every credit repair client (DFY, single round, self-guided buyers who opted in, Vault members with repair) gets a check-in 30 days after each round starts. GHL creates the VA task automatically.
+
+1. **Monitoring first.** Is their MyFreeScoreNow active? If not: tag `mfsn-off`, send the reactivation message, and pause work on their file. Nothing else happens until it's back on.
+2. **Pull the results** from DisputeFox: items deleted or updated, score change per bureau. Update `Score now` and `Results this round` on their GHL contact.
+3. **Score them** on the Fundability scorecard (HQ, Fundability tab) if they had good results.
+4. **Pick ONE outcome** and add its tag. The tag fires the right message automatically:
+
+| Result | Tag | What happens |
+|---|---|---|
+| Good results and items still left | `checkin-next-round` | Results text + next-round link. When they buy, the one-click upsell shows (SOP 12) |
+| Good results, file clean but thin (under 3 primary accounts or oldest under 2 years) | `checkin-thin-file` | Results text + tradeline/credit builder offer |
+| Scorecard all green | `checkin-vault-ready` | Dalia gets notified; client gets the funding quiz and booking link |
+| Little or no results after a full round | `checkin-free-round` | "Your next round is on us" text; VA starts the next round in DisputeFox |
+| Monitoring off | `mfsn-off` | Work paused; reactivation messages on day 0, 2, 5, 10 |
+
+5. **Definitions (confirm these with your mentor):**
+   - *Good results* = at least 1 item deleted or updated, or +20 points on any bureau.
+   - *Little or no results* = nothing deleted or updated and no score gain after a full round.
+   - *Free round* = one per client, only with monitoring active. Mark `Free round used = Yes`.
+6. Set the next check-in: every new round restarts the 30-day timer.
+
+### SOP 12: Upsells and downsells at checkout
+
+1. **Order bump on every checkout** (a checkbox before they pay): Ultimate Funding Bundle ($47) or the $17 Funding Blueprint.
+2. **One-click upsell after a next-round purchase.** It has to be a no-brainer. Options to pick from: second round at a lower price, the self-guided course at a buyer price, or the first month of the Funding Vault at $27.
+3. **Downsell if they skip the upsell:** the ebook bundle.
+4. Every purchase tags the contact with the product, moves them in the pipeline and starts SOP 11's 30-day timer.
+
+### SOP 13: Webinars / Zoom classes
+
+1. **Registration:** a prequalification form (name, phone, email, plus "What's your score range?" and "Personal or business funding?"). Everyone who registers is tagged `webinar-[date]`.
+2. **Reminder countdown** (email + text): confirmation, then 12 hours, 6 hours, 3 hours, 1 hour, 30 minutes, 10 minutes, 5 minutes, "We're live, join now", "You're 10 minutes late", "Last call, 30 minutes in".
+3. **Run of show (about 60 minutes):**
+   1. Teach first (30–35 min). Use a Lives topic from HQ.
+   2. Anchor: "When I do this for clients, it's $497." This has to be your real price.
+   3. Offer: "For the people who'd rather learn it, I'm teaching you to do it yourself" → the self-guided course at the class price.
+   4. Give the free ebooks to everyone on the call, buyer or not.
+   5. Downsell for anyone who didn't buy: a single round for $75.
+4. **Scarcity, the honest way:** if you say "only 10 spots", cap the link at 10 and post the real count as people buy. Close the link when you said you would. Never say spots are gone when they aren't.
+5. **After the class:** replay to everyone who registered, then 3 follow-ups (day 1, 2, 4) to non-buyers. Buyers go straight to onboarding.
+6. **Promote every class** the same way as your lives (HQ, Lives tab): TikTok, IG Stories, the Her Exit Plan broadcast channel, Threads, email, and YouTube Community.
+
+### SOP 14: Story Q&As (weekly)
+
+1. Post a question sticker: "Ask me anything about credit or funding."
+2. Seed it: ask friends to send the questions you get all the time. Frame them as "questions I get every week", not as random strangers.
+3. Answer 5–8 questions, one slide each.
+4. Last slide: "What if I had something that teaches you to fix your own credit, and how to help other people with theirs?" + link sticker to the course + "or DM me [keyword]".
+5. Save to a Highlight. Share the best answer to the broadcast channel and Threads.
+
+### SOP 15: Abandoned checkout
+
+1. Someone starts checkout (step 1 of the GHL order form) and doesn't pay within 1 hour → email + text: "I saw you didn't finish checking out. Here's [free ebook] to help you while you decide."
+2. 24 hours: a reminder with the link.
+3. 72 hours: last reminder, then they move to Nurture.
+4. Note: checkouts on Commas don't report to GHL on their own. Connect them through Zapier or a webhook, or rebuild the sale checkout in GHL.
+
+### SOP 16: Birthdays and inbound replies
+
+**Birthdays:** collect birthday on every intake form. On their birthday: a happy birthday text + a birthday gift (a free ebook or a birthday price on a round). Your birthday funnel already exists; connect it to the `Birthday` field.
+
+**"Can I book a call?" (credit repair)** auto-reply:
+> I don't do credit repair consultations anymore, so you can get started today without waiting on a call. Here's how it works: you start your credit monitoring, I review your report, you get your plan, and we start your first round. Everything is here: [credit repair page]. If funding is your goal, take the Funding Ready quiz first: [quiz link].
+
+(Never promise to remove "anything and everything". Accurate items can stay on a report, and promising otherwise breaks the CROA. See Compliance.)
+
+### SOP 17: Reactivate old clients (monthly)
+
+1. First week of the month, pull every GHL contact tagged as a past client, graduated, or in Nurture for 60+ days.
+2. Sort them by where they stopped, and offer the next rung up:
+   - Finished credit repair → funding roadmap + funding quiz
+   - Bought one round → next round, or the Vault
+   - Bought the course → done-for-you or the Vault
+   - Funded → Round 2 review + referral bonus
+   - Never bought → free re-score + ebook
+3. GHL sends a 3-message reactivation sequence (day 0, 3, 7). Anyone who replies moves back to New lead.
+
+---
+
 ## 4. Daily and weekly rhythm
 
 ### Daily missions (on the Today tab)
@@ -274,3 +382,4 @@ You said it yourself: you over-prepare so you'll always be right. Here's the sys
 - [ ] Get a lawyer to review the funding agreement and credit repair agreement
 - [ ] Write the VA's first-week training using SOP 4 and SOP 10
 - [ ] Define the referral bonus and the wealth track offer
+- [ ] Build the client ladder in GHL (`business/GHL-BUILD.md`); the full build list is in the 2027 Money Map
